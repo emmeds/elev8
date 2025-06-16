@@ -5,7 +5,7 @@ public class Utente {
     public Utente() {
     }
 
-    public Utente(int id, String email, String passwordHash, String nome, String cognome, boolean admin, String indirizzo) {
+    public Utente(String email, String passwordHash, String nome, String cognome, boolean admin, String indirizzo) {
         this.id = id;
         this.email = email;
         this.passwordHash = passwordHash;

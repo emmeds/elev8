@@ -35,7 +35,7 @@
 
     <section class="intro-section">
         <h2>Benvenuto su Elev8</h2>
-        <a target="_self" href="">Clicca per reggistrati!</a>
+        <a target="_self" href="${pageContext.request.contextPath}/register">Clicca per reggistrati!</a>
         <p>
             Elev8 nasce per portare in alto il tuo stile. La nostra missione è selezionare il meglio dello streetwear internazionale e offrirlo in un’unica piattaforma dedicata a chi vive la moda come espressione personale.
             <br><br>

@@ -1,0 +1,61 @@
+package model.dao;
+
+import model.bean.Utente;
+import model.utils.PasswordUtils;
+
+import java.sql.*;
+
+public class UtenteDAO {
+    
+    //REGISTRAZIONE
+    public boolean registraUtente(Utente utente) {
+        
+        try(Connection conn = ConPool.getConnection()) {
+            PreparedStatement statement =
+                    conn.prepareStatement("INSERT INTO utente (email, password_hash, nome, cognome, is_admin, indirizzo) VALUES (?,?,?,?,?,?)");
+            statement.setString(1, utente.getEmail());
+            statement.setString(2, utente.getPasswordHash());
+            statement.setString(3, utente.getNome());
+            statement.setString(4, utente.getCognome());
+            statement.setBoolean(5, utente.isAdmin());
+            statement.setString(6, utente.getIndirizzo());
+
+            int rowsAffected = statement.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+    
+    //LOGIN
+    public Utente loginUtente(String email, String password) {
+
+        try(Connection conn = ConPool.getConnection()) {
+            PreparedStatement statement = conn.prepareStatement("SELECT * FROM utente WHERE email = ? AND password_hash = ?");
+            statement.setString(1, email);
+            statement.setString(2, PasswordUtils.encryptPassword(password));
+
+            ResultSet rs = statement.executeQuery();
+
+            if (rs.next()) {
+                Utente utente = new Utente();
+                utente.setId(rs.getInt("id"));
+                utente.setEmail(rs.getString("email"));
+                utente.setPasswordHash(rs.getString("password_hash"));
+                utente.setNome(rs.getString("nome"));
+                utente.setCognome(rs.getString("cognome"));
+                utente.setAdmin(rs.getBoolean("is_admin"));
+                utente.setIndirizzo(rs.getString("indirizzo"));
+                return utente;
+            }
+            return null;
+        } catch(SQLException e)
+            {
+                throw new RuntimeException(e);
+            }
+        }
+}
+    
+
+
