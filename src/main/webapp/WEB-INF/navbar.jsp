@@ -14,12 +14,30 @@
       <span class="brand-name">ELEV8</span>
     </div>
     <ul class="navbar-links">
-      <li><a href="index.jsp">Home</a></li>
-      <li><a href="shop.jsp">Shop</a></li>
-      <li><a href="contact.jsp">About</a></li>
-      <li><a href="login.jsp">Profilo</a></li>
-      <li><a href="Wishlist">Whishlist</a></li>
-      <li><a href="Carrello">Carrello</a></li>
+      <li><a href="${pageContext.request.contextPath}/index.jsp">Home</a></li>
+      <li><a href="${pageContext.request.contextPath}/shop.jsp">Shop</a></li>
+      <li><a href="${pageContext.request.contextPath}/contact.jsp">About</a></li>
+
+      <%
+        model.bean.Utente utente = (model.bean.Utente) session.getAttribute("utente");
+        if (utente == null) {
+      %>
+      <li><a href="${pageContext.request.contextPath}/Login">Login</a></li>
+      <li><a href="${pageContext.request.contextPath}/register">Registrati</a></li>
+      <%
+      } else {
+      %>
+      <li><a href="#">Profilo (<%= utente.getNome() %>)</a></li>
+      <li><a href="${pageContext.request.contextPath}/LogoutServlet">Logout</a></li>
+      <% if (utente.isAdmin()) { %>
+      <li><a href="${pageContext.request.contextPath}/AdminHome">Admin</a></li>
+      <% } %>
+      <%
+        }
+      %>
+
+      <li><a href="${pageContext.request.contextPath}/Wishlist">Wishlist</a></li>
+      <li><a href="${pageContext.request.contextPath}/Carrello">Carrello</a></li>
     </ul>
   </nav>
 </header>
