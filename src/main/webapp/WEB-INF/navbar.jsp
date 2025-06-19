@@ -15,7 +15,7 @@
     </div>
     <ul class="navbar-links">
       <li><a href="${pageContext.request.contextPath}/index.jsp">Home</a></li>
-      <li><a href="${pageContext.request.contextPath}/shop.jsp">Shop</a></li>
+      <li><a href="${pageContext.request.contextPath}/Shop">Shop</a></li>
       <li><a href="${pageContext.request.contextPath}/contact.jsp">About</a></li>
 
       <%
