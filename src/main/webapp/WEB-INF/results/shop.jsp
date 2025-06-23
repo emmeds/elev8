@@ -47,7 +47,7 @@
             <strong><%= p.getPrezzo() %> €</strong>
 
             <form action="${pageContext.request.contextPath}/AggiungiAlCarrelloServlet" method="post">
-                <input type="hidden" name="id" value="${p.id}" />
+                <input type="hidden" name="id" value="<%= p.getId() %>" />
                 <button type="submit" class="btn-carrello">Aggiungi al carrello</button>
             </form>
         </div>

@@ -6,10 +6,15 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+import model.bean.CarrelloDBItem;
+import model.bean.ItemCarrello;
 import model.bean.Utente;
+import model.dao.CarrelloDAO;
 import model.dao.UtenteDAO;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 @WebServlet("/LoginServlet")
 public class LoginServlet extends HttpServlet {
@@ -26,10 +31,24 @@ public class LoginServlet extends HttpServlet {
             HttpSession session = req.getSession();
             session.setAttribute("utente", utente);
 
+            try {
+                CarrelloDAO carrelloDAO = new CarrelloDAO();
+                List<CarrelloDBItem> carrelloDB = carrelloDAO.recuperaCarrello(utente.getId());
+                List<ItemCarrello> carrelloSession = new ArrayList<>();
+
+                for (CarrelloDBItem dbItem : carrelloDB) {
+                    carrelloSession.add(new ItemCarrello(dbItem.getProdotto(), dbItem.getQuantita()));
+                }
+
+                session.setAttribute("carrello", carrelloSession);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
             if (utente.isAdmin()) {
                 resp.sendRedirect(req.getContextPath() + "/AdminHome"); //da fare ancora
             } else {
-                resp.sendRedirect(req.getContextPath() + "/index.jsp");
+                resp.sendRedirect(req.getContextPath() + "/Shop");
             }
 
         }

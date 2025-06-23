@@ -67,4 +67,43 @@ public class ProdottoDAO {
         }
         return prodotti;
     }
+
+    public Prodotto getProdottoById(int id) {
+        try(Connection con = ConPool.getConnection()){
+            PreparedStatement ps = con.prepareStatement("SELECT * FROM prodotto WHERE id = ?");
+            ps.setInt(1, id);
+            ResultSet rs = ps.executeQuery();
+
+            if(rs.next())
+            {
+                Prodotto p = new Prodotto();
+                p.setId(rs.getInt("id"));
+                p.setNome(rs.getString("nome"));
+                p.setDescrizione(rs.getString("descrizione"));
+                p.setPrezzo(rs.getBigDecimal("prezzo"));
+                p.setQuantitaDisponibile(rs.getInt("quantita_disponibile"));
+                p.setSesso(rs.getString("sesso"));
+                p.setCategoriaId(rs.getInt("categoria_id"));
+                p.setDataAggiunta(rs.getTimestamp("data_aggiunta"));
+                p.setImmagine_url(rs.getString("immagine_url"));
+
+                return p;
+            }
+        }
+        catch (SQLException e){
+            throw new RuntimeException("Errore nel recupero del prodotto con id: "+ id, e);
+        }
+        return null;
+    }
+
+    public void aggiornaQuantitaDisponibile(int idProdotto, int quantitaDaScalare) throws SQLException {
+        try (Connection con = ConPool.getConnection()) {
+            PreparedStatement ps = con.prepareStatement(
+                    "UPDATE prodotto SET quantita_disponibile = quantita_disponibile - ? WHERE id = ?"
+            );
+            ps.setInt(1, quantitaDaScalare);
+            ps.setInt(2, idProdotto);
+            ps.executeUpdate();
+        }
+    }
 }

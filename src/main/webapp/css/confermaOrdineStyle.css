@@ -1,0 +1,39 @@
+.conferma-container {
+    max-width: 600px;
+    margin: 100px auto;
+    padding: 30px;
+    text-align: center;
+    background-color: #fefefe;
+    border-radius: 15px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.conferma-container h1 {
+    color: #7a0000;
+    margin-bottom: 20px;
+}
+
+.conferma-container p {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+.conferma-container form {
+    display: inline-block;
+}
+
+.conferma-container button {
+    background-color: #7a0000;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.conferma-container button:hover {
+    background-color: #a00000;
+}
