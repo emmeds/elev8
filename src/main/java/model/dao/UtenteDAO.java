@@ -78,7 +78,23 @@ public class UtenteDAO {
             {
                 throw new RuntimeException(e);
             }
+    }
+
+    public void updateUtente(Utente utente) {
+        try (Connection con = ConPool.getConnection()) {
+            PreparedStatement ps = con.prepareStatement(
+                    "UPDATE utente SET nome = ?, cognome = ?, indirizzo = ?, password_hash = ? WHERE id = ?"
+            );
+            ps.setString(1, utente.getNome());
+            ps.setString(2, utente.getCognome());
+            ps.setString(3, utente.getIndirizzo());
+            ps.setString(4, utente.getPasswordHash());
+            ps.setInt(5, utente.getId());
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore durante aggiornamento utente", e);
         }
+    }
 }
     
 
