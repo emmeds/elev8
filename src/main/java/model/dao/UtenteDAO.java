@@ -6,7 +6,31 @@ import model.utils.PasswordUtils;
 import java.sql.*;
 
 public class UtenteDAO {
-    
+
+    public Utente doRetrieveById(int idUtente) {
+        try (Connection con = ConPool.getConnection()) {
+            PreparedStatement ps = con.prepareStatement("SELECT * FROM utente WHERE id = ?");
+            ps.setInt(1, idUtente);
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                Utente utente = new Utente();
+                utente.setId(rs.getInt("id"));
+                utente.setEmail(rs.getString("email"));
+                utente.setPasswordHash(rs.getString("password_hash"));
+                utente.setNome(rs.getString("nome"));
+                utente.setCognome(rs.getString("cognome"));
+                utente.setIndirizzo(rs.getString("indirizzo"));
+                utente.setAdmin(rs.getBoolean("is_admin"));
+                return utente;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore nel recupero utente con ID " + idUtente, e);
+        }
+        return null;
+    }
+
+
     //REGISTRAZIONE
     public boolean registraUtente(Utente utente) {
         

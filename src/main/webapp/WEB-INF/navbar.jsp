@@ -27,7 +27,7 @@
       <%
       } else {
       %>
-      <li><a href="#">Profilo (<%= utente.getNome() %>)</a></li>
+      <li><a href="${pageContext.request.contextPath}/ProfiloUtenteServlet">Profilo (<%= utente.getNome() %>)</a></li>
       <li><a href="${pageContext.request.contextPath}/LogoutServlet">Logout</a></li>
       <% if (utente.isAdmin()) { %>
       <li><a href="${pageContext.request.contextPath}/AdminHome">Admin</a></li>

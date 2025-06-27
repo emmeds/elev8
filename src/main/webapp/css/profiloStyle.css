@@ -1,0 +1,71 @@
+.profilo-container {
+    display: flex;
+    max-width: 1100px;
+    margin: 40px auto;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 220px;
+    background-color: #7a0000;
+    padding: 20px 0;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar li {
+    margin: 15px 0;
+    text-align: center;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    display: block;
+    padding: 10px 0;
+    transition: background 0.3s;
+}
+
+.sidebar a:hover {
+    background-color: #a00000;
+}
+
+.profilo-content {
+    flex: 1;
+    padding: 30px;
+}
+
+.profilo-content h2 {
+    color: #7a0000;
+    margin-bottom: 20px;
+}
+
+.profilo-content p {
+    margin: 15px 0;
+    font-size: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .profilo-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        text-align: center;
+    }
+
+    .profilo-content {
+        padding: 20px;
+    }
+}

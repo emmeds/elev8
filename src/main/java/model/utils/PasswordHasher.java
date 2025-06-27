@@ -7,5 +7,4 @@ public class PasswordHasher {
             String hash = PasswordUtils.encryptPassword(passwordInChiaro);
             System.out.println("Password hashata: " + hash);
         }
-
 }
