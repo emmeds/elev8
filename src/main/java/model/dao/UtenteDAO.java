@@ -95,6 +95,18 @@ public class UtenteDAO {
             throw new RuntimeException("Errore durante aggiornamento utente", e);
         }
     }
+
+    public boolean doDelete(int id) {
+        try (Connection con = ConPool.getConnection()) {
+            PreparedStatement ps = con.prepareStatement("DELETE FROM utente WHERE id = ?");
+            ps.setInt(1, id);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
 }
     
 
