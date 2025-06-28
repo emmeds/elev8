@@ -106,4 +106,30 @@ public class ProdottoDAO {
             ps.executeUpdate();
         }
     }
+
+    public void rimuoviProdotto(int idProdotto) {
+        try (Connection con = ConPool.getConnection()) {
+            PreparedStatement ps = con.prepareStatement("DELETE FROM prodotto WHERE id = ?");
+            ps.setInt(1, idProdotto);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore durante l'eliminazione del prodotto con id: " + idProdotto, e);
+        }
+    }
+
+    public boolean updateProdotto(Prodotto prodotto) {
+        try(Connection con = ConPool.getConnection()){
+            PreparedStatement ps = con.prepareStatement("UPDATE prodotto SET nome = ?, descrizione = ?, prezzo = ?, quantita_disponibile = ?, categoria_id = ?, immagine_url = ? WHERE id = ?");
+            ps.setString(1, prodotto.getNome());
+            ps.setString(2, prodotto.getDescrizione());
+            ps.setBigDecimal(3, prodotto.getPrezzo());
+            ps.setInt(4, prodotto.getQuantitaDisponibile());
+            ps.setInt(5, prodotto.getCategoriaId());
+            ps.setString(6, prodotto.getImmagine_url());
+            ps.setInt(7, prodotto.getId());
+            return ps.executeUpdate()>0;
+        }catch(SQLException e){
+            throw new RuntimeException("Errore aggiornamento prodotto.", e);
+        }
+    }
 }
