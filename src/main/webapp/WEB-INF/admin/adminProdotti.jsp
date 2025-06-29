@@ -20,6 +20,7 @@
 <div class="admin-container">
     <h2>Gestione Prodotti</h2>
 
+    <a href="${pageContext.request.contextPath}/MostraAggiungiProdotto" class="btn-aggiungi">➕ Aggiungi Nuovo Prodotto</a>
     <table>
         <thead>
         <tr>

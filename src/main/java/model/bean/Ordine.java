@@ -45,6 +45,14 @@ public class Ordine {
         return items;
     }
 
+    public String getNomeUtente() {
+        return nomeUtente;
+    }
+
+    public Utente getUtente() {
+        return utente;
+    }
+
     //setter
     public void setId(int id) {
         this.id = id;
@@ -74,6 +82,14 @@ public class Ordine {
         this.items = items;
     }
 
+    public void setNomeUtente(String nomeUtente) {
+        this.nomeUtente = nomeUtente;
+    }
+
+    public void setUtente(Utente utente) {
+        this.utente = utente;
+    }
+
     private int id;
     private int utenteId;
     private Timestamp dataOrdine;
@@ -81,4 +97,6 @@ public class Ordine {
     private BigDecimal totale;
     private String indirizzoSpedizione;
     private List<DettaglioOrdine> items;
+    private String nomeUtente;
+    private Utente utente;
 }

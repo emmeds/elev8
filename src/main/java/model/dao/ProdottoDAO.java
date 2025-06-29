@@ -132,4 +132,20 @@ public class ProdottoDAO {
             throw new RuntimeException("Errore aggiornamento prodotto.", e);
         }
     }
+
+    public boolean inserisciProdotto(Prodotto p) {
+        try (Connection con = ConPool.getConnection()) {
+            PreparedStatement ps = con.prepareStatement("INSERT INTO prodotto (nome, descrizione, prezzo, quantita_disponibile, categoria_id, sesso, immagine_url) VALUES (?, ?, ?, ?, ?, ?, ?)");
+            ps.setString(1, p.getNome());
+            ps.setString(2, p.getDescrizione());
+            ps.setBigDecimal(3, p.getPrezzo());
+            ps.setInt(4, p.getQuantitaDisponibile());
+            ps.setInt(5, p.getCategoriaId());
+            ps.setString(6, p.getSesso());
+            ps.setString(7, p.getImmagine_url());
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore inserimento prodotto.", e);
+        }
+    }
 }
