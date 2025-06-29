@@ -4,6 +4,8 @@ import model.bean.Utente;
 import model.utils.PasswordUtils;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class UtenteDAO {
 
@@ -107,6 +109,40 @@ public class UtenteDAO {
         }
     }
 
+    public List<Utente> getUtentiConNumeroOrdini(){
+        List<Utente> utenti = new ArrayList<Utente>();
+
+        try(Connection con = ConPool.getConnection()){
+            PreparedStatement ps = con.prepareStatement("SELECT u.*, COUNT(o.id) as numero_ordini FROM utente u LEFT JOIN ordine o ON u.id = o.utente_id WHERE u.attivo = TRUE GROUP BY u.id ORDER BY u.nome, u.cognome");
+            ResultSet rs = ps.executeQuery();
+
+            while(rs.next()){
+                Utente utente = new Utente();
+                utente.setId(rs.getInt("id"));
+                utente.setEmail(rs.getString("email"));
+                utente.setNome(rs.getString("nome"));
+                utente.setCognome(rs.getString("cognome"));
+                utente.setIndirizzo(rs.getString("indirizzo"));
+                utente.setAdmin(rs.getBoolean("is_admin"));
+                utente.setAttivo(rs.getBoolean("attivo"));
+                utente.setNumeroOrdini(rs.getInt("numero_ordini"));
+                utenti.add(utente);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore nel recupero utenti.",e);
+        }
+        return utenti;
+    }
+
+    public void disabilitaUtente(int idUtente) {
+        try (Connection con = ConPool.getConnection()) {
+            PreparedStatement ps = con.prepareStatement("UPDATE utente SET attivo = FALSE WHERE id = ?");
+            ps.setInt(1, idUtente);
+            ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Errore disabilitazione utente", e);
+        }
+    }
 }
     
 

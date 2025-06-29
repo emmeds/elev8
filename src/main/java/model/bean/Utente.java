@@ -15,7 +15,7 @@ public class Utente {
         this.indirizzo = indirizzo;
     }
 
-    //getters...
+    //getters
     public int getId() {
         return id;
     }
@@ -44,7 +44,15 @@ public class Utente {
         return indirizzo;
     }
 
-    //setters...
+    public boolean isAttivo() {
+        return attivo;
+    }
+
+    public int getNumeroOrdini() {
+        return numeroOrdini;
+    }
+
+    //setters
     public void setId(int id) {
         this.id = id;
     }
@@ -73,6 +81,14 @@ public class Utente {
         this.indirizzo = indirizzo;
     }
 
+    public void setAttivo(boolean attivo) {
+        this.attivo = attivo;
+    }
+
+    public void setNumeroOrdini(int numeroOrdini) {
+        this.numeroOrdini = numeroOrdini;
+    }
+
     private int id;
     private String email;
     private String passwordHash;
@@ -80,6 +96,7 @@ public class Utente {
     private String cognome;
     private boolean admin;
     private String indirizzo;
-
+    private boolean attivo;
+    private int numeroOrdini;
 
 }

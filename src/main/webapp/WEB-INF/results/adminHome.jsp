@@ -20,6 +20,7 @@
         <div class="admin-actions">
             <a href="${pageContext.request.contextPath}/AdminProdotti" class="admin-btn">Gestione Prodotti</a>
             <a href="${pageContext.request.contextPath}/AdminOrdini" class="admin-btn">Gestione Ordini</a>
+            <a href="${pageContext.request.contextPath}/AdminUtenti" class="admin-btn">Gestisci Utenti</a>
             <a href="${pageContext.request.contextPath}/Shop" class="admin-btn">Torna al sito</a>
         </div>
     </div>
