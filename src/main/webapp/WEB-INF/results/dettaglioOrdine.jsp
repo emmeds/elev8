@@ -55,7 +55,14 @@
     </c:choose>
 
     <div class="back-btn">
-        <a href="${pageContext.request.contextPath}/OrdiniUtente">⬅ Torna ai tuoi ordini</a>
+        <c:choose>
+            <c:when test="${sessionScope.utente.admin}">
+                <a href="${pageContext.request.contextPath}/AdminOrdini">⬅ Torna alla gestione ordini</a>
+            </c:when>
+            <c:otherwise>
+                <a href="${pageContext.request.contextPath}/OrdiniUtente">⬅ Torna ai tuoi ordini</a>
+            </c:otherwise>
+        </c:choose>
     </div>
 </div>
 

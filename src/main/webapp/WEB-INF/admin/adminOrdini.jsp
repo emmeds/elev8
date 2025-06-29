@@ -68,6 +68,10 @@
                 <button type="submit">Aggiorna</button>
               </form>
               </c:if>
+              <form method="get" action="${pageContext.request.contextPath}/DettaglioOrdine" style="display:inline;">
+                <input type="hidden" name="idOrdine" value="${ordine.id}" />
+                <button type="submit">Dettagli</button>
+              </form>
             </td>
           </tr>
         </c:forEach>
