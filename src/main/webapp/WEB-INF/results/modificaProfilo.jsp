@@ -21,7 +21,7 @@
     <h2>Modifica Profilo</h2>
 
     <c:if test="${not empty successo}">
-        <p class="success">${successo}</p>
+        <p id="success" class="success">${successo}</p>
     </c:if>
 
     <form method="post" action="${pageContext.request.contextPath}/ModificaProfilo">
@@ -43,6 +43,17 @@
         <button type="submit">Salva modifiche</button>
     </form>
 </div>
+
+<script>
+    window.addEventListener("DOMContentLoaded", function () {
+        const msg = document.getElementById("success");
+        if (msg) {
+            setTimeout(() => {
+                msg.style.display = "none";
+            }, 3000);
+        }
+    });
+</script>
 
 </body>
 </html>

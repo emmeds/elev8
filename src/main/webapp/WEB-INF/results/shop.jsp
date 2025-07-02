@@ -21,18 +21,15 @@
     <h2>Prodotti disponibili</h2>
 
     <div class="category-filter">
-        <form method="get" action="${pageContext.request.contextPath}/Shop">
-            <button type="submit">Tutti</button>
-        </form>
+
+        <button data-categoria="all">Tutti</button>
+
         <c:forEach var="cat" items="${categorie}">
-            <form method="get" action="${pageContext.request.contextPath}/Shop" style="display: inline;">
-                <input type="hidden" name="categoria" value="${cat.id}" />
-                <button type="submit">${cat.nome}</button>
-            </form>
+            <button data-categoria="${cat.id}">${cat.nome}</button>
         </c:forEach>
     </div>
 
-    <div class="product-list">
+    <div id="product-list" class="product-list">
         <%
             List<Prodotto> prodotti = (List<Prodotto>) request.getAttribute("prodotti");
             if (prodotti != null) {
@@ -62,6 +59,8 @@
     </div>
 </section>
 
+
+<script src="${pageContext.request.contextPath}/js/shopAjax.js"></script>
 </body>
 </html>
 
