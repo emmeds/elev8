@@ -49,8 +49,6 @@
         </form>
     </section>
 
-    <script src="${pageContext.request.contextPath}/js/verificaEmail.js"></script>
-
     <script src="${pageContext.request.contextPath}/js/registerValidation.js"></script>
 </body>
 </html>

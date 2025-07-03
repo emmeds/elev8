@@ -143,18 +143,6 @@ public class UtenteDAO {
             throw new RuntimeException("Errore disabilitazione utente", e);
         }
     }
-
-    public boolean esisteEmail(String email) {
-        try (Connection con = ConPool.getConnection()) {
-            PreparedStatement ps = con.prepareStatement("SELECT 1 FROM utente WHERE email = ?");
-            ps.setString(1, email);
-            ResultSet rs = ps.executeQuery();
-            return rs.next(); // esiste se c'è almeno una riga
-        } catch (SQLException e) {
-            throw new RuntimeException("Errore durante la verifica email", e);
-        }
-    }
-
 }
     
 

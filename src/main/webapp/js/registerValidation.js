@@ -14,10 +14,5 @@ function validateForm() {
         return false;
     }
 
-    if (emailFeedback.textContent.includes("già registrata")) {
-        alert("L'email è già presente nel sistema.");
-        return false;
-    }
-
     return true;
 }
