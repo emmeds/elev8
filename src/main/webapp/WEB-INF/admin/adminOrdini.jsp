@@ -21,8 +21,10 @@
   <h2>Gestione Ordini</h2>
 
   <form method="get" action="${pageContext.request.contextPath}/AdminOrdini" class="filtro-form">
-    <input type="text" name="email" placeholder="Email utente" value="${param.email}" />
-    <select name="stato">
+    <label for="email">Email dell'utente:</label>
+    <input id="email" type="text" name="email" placeholder="Email utente" value="${param.email}" />
+    <label for="stato">Stato degli ordini:</label>
+    <select id="stato" name="stato">
       <option value="">Tutti gli stati</option>
       <option value="In elaborazione" ${param.stato == 'In elaborazione' ? 'selected' : ''}>In elaborazione</option>
       <option value="Spedito" ${param.stato == 'Spedito' ? 'selected' : ''}>Spedito</option>
@@ -59,7 +61,9 @@
               <c:if test="${ordine.stato != 'Annullato'}">
               <form action="${pageContext.request.contextPath}/ModificaStatoOrdine" method="post">
                 <input type="hidden" name="idOrdine" value="${ordine.id}" />
-                <select name="stato">
+                <c:set var="selectId" value="statoOrdine_${ordine.id}"/>
+                <label for="${selectId}">Stato:</label>
+                <select id="${selectId}" name="stato">
                   <option value="In elaborazione" ${ordine.stato == 'In elaborazione' ? 'selected' : ''}>In elaborazione</option>
                   <option value="Spedito" ${ordine.stato == 'Spedito' ? 'selected' : ''}>Spedito</option>
                   <option value="Consegnato" ${ordine.stato == 'Consegnato' ? 'selected' : ''}>Consegnato</option>

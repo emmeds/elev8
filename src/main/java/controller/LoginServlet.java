@@ -46,7 +46,7 @@ public class LoginServlet extends HttpServlet {
             }
 
             if (utente.isAdmin()) {
-                resp.sendRedirect(req.getContextPath() + "/AdminHome"); //da fare ancora
+                resp.sendRedirect(req.getContextPath() + "/AdminHome");
             } else {
                 resp.sendRedirect(req.getContextPath() + "/Shop");
             }

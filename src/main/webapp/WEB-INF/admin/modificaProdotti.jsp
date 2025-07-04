@@ -22,12 +22,18 @@
 </c:if>
 <form action="${pageContext.request.contextPath}/AdminModificaProdotto" method="post">
     <input type="hidden" name="id" value="${prodotto.id}" />
-    Nome: <input name="nome" value="${prodotto.nome}" required /><br>
-    Descrizione: <textarea name="descrizione">${prodotto.descrizione}</textarea><br>
-    Prezzo (€): <input name="prezzo" value="${prodotto.prezzo}" required /><br>
-    Quantità disp.: <input name="quantita" value="${prodotto.quantitaDisponibile}" required /><br>
-    Categoria: <input name="categoriaId" value="${prodotto.categoriaId}" required /><br>
-    Immagine URL: <input name="immagine_url" value="${prodotto.immagine_url}" /><br>
+    <label for="nome">Nome:</label>
+    <input name="nome" id="nome" value="${prodotto.nome}" required /><br>
+    <label for="descrizione">Descrizione:</label>
+    <textarea id="descrizione" name="descrizione">${prodotto.descrizione}</textarea><br>
+    <label for="prezzo">Prezzo (€):</label>
+    <input id="prezzo" name="prezzo" value="${prodotto.prezzo}" required /><br>
+    <label for="quantita">Quantit&#224; disp:</label>
+    <input id="quantita" name="quantita" value="${prodotto.quantitaDisponibile}" required /><br>
+    <label for="categoriaid">Categoria:</label>
+    <input id="categoriaid" name="categoriaId" value="${prodotto.categoriaId}" required /><br>
+    <label for="immaine_url">Immagine URL:</label>
+    <input id="immaine_url" name="immagine_url" value="${prodotto.immagine_url}" /><br>
     <button type="submit">Salva modiche</button>
     <a href="${pageContext.request.contextPath}/AdminHome">Annulla</a>
 </form>

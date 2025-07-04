@@ -25,20 +25,20 @@
     </c:if>
 
     <form method="post" action="${pageContext.request.contextPath}/ModificaProfilo">
-        <label>Nome:</label>
-        <input type="text" name="nome" value="${utente.nome}" required />
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome" value="${utente.nome}" required />
 
-        <label>Cognome:</label>
-        <input type="text" name="cognome" value="${utente.cognome}" required />
+        <label for="cognome">Cognome:</label>
+        <input type="text" id="cognome" name="cognome" value="${utente.cognome}" required />
 
-        <label>Indirizzo:</label>
-        <input type="text" name="indirizzo" value="${utente.indirizzo}" required />
+        <label for="indirizzo">Indirizzo:</label>
+        <input type="text" id="indirizzo" name="indirizzo" value="${utente.indirizzo}" required />
 
-        <label>Email (non modificabile):</label>
-        <input type="email" value="${utente.email}" disabled />
+        <label for="email">Email (non modificabile):</label>
+        <input type="email" id="email" value="${utente.email}" disabled />
 
-        <label>Nuova Password (opzionale):</label>
-        <input type="password" name="password" placeholder="Lascia vuoto per non cambiarla" />
+        <label for="password">Nuova Password (opzionale):</label>
+        <input type="password" id="password" name="password" placeholder="Lascia vuoto per non cambiarla" />
 
         <button type="submit">Salva modifiche</button>
     </form>
