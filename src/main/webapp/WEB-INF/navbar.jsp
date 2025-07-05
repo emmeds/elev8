@@ -35,7 +35,6 @@
         }
       %>
 
-      <li><a href="${pageContext.request.contextPath}/Wishlist">Wishlist</a></li>
       <li><a href="${pageContext.request.contextPath}/Carrello">Carrello</a></li>
     </ul>
   </nav>
