@@ -27,17 +27,27 @@ public class RegisterServlet extends HttpServlet {
         if(email == null || nome == null || cognome == null || indirizzo == null || password == null || confirmPassword == null || email.isBlank() || nome.isBlank() || cognome.isBlank() || indirizzo.isBlank() || password.isBlank() || confirmPassword.isBlank()) {
             req.setAttribute("errore", "Tutti i campi sono obbligatori");
             req.getRequestDispatcher("/WEB-INF/results/register.jsp").forward(req, resp);
+            return;
         }
 
         if(!password.equals(confirmPassword)) {
             req.setAttribute("errore", "Le password non coincidono");
             req.getRequestDispatcher("/WEB-INF/results/register.jsp").forward(req, resp);
+            return;
         }
 
         if(!STRONG_PASSWORD_PATTERN.matcher(password).matches()) {
             req.setAttribute("errore", "La password deve contenere almeno una lettera maiuscola, almeno un numero, almeno un carattere speciale e deve contenere in totale almeno 6 caratteri.");
             req.getRequestDispatcher("/WEB-INF/results/register.jsp").forward(req, resp);
+            return;
         }
+
+        if (!EMAIL_PATTERN.matcher(email).matches()) {
+            req.setAttribute("errore", "Formato email non valido. Inserisci un'email corretta.");
+            req.getRequestDispatcher("/WEB-INF/results/register.jsp").forward(req, resp);
+            return;
+        }
+
 
         //creazione oggetto utente
         Utente nuovoUtente = new Utente();
@@ -67,4 +77,6 @@ public class RegisterServlet extends HttpServlet {
     }
 
     private static final Pattern STRONG_PASSWORD_PATTERN = Pattern.compile("^(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*()_+\\-={}\\[\\]:;\"'<>,.?/\\\\|~`]).{6,}$");
+    private static final Pattern EMAIL_PATTERN = Pattern.compile("^[^@]+@[^@]+\\.[^@]+$");
+
 }

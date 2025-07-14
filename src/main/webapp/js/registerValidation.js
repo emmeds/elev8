@@ -1,8 +1,15 @@
 function validateForm() {
+    const email = document.forms["registerForm"]["email"].value.trim();
     const password = document.forms["registerForm"]["password"].value;
     const confirmPassword = document.forms["registerForm"]["confirmPassword"].value;
 
     const strongPasswordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-={}[\]:;"'<>,.?/\\|~`]).{6,}$/;
+    const emailRegex = /^[^@]+@[^@]+\.[^@]+$/;
+
+    if (!emailRegex.test(email)) {
+        alert("Inserisci un'email valida (es: nome@email.com).");
+        return false;
+    }
 
     if (password !== confirmPassword) {
         alert("Le password non coincidono.");
