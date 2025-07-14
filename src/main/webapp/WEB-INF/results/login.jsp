@@ -35,11 +35,19 @@
 
 <script>
     function validateForm() {
-        const email = document.forms["loginForm"]["email"].value;
-        const password = document.forms["loginForm"]["password"].value;
+        const email = document.forms["loginForm"]["email"].value.trim();
+        const password = document.forms["loginForm"]["password"].value.trim();
 
-        if (email.trim() === "" || password.trim() === "") {
+        // Regex: qualunque testo + @ + qualunque dominio + . + estensione
+        const emailRegex = /^[^@]+@[^@]+\.[^@]+$/;
+
+        if (email === "" || password === "") {
             alert("Tutti i campi devono essere compilati.");
+            return false;
+        }
+
+        if (!emailRegex.test(email)) {
+            alert("Inserisci un'email valida. Es: esempio@gmail.com");
             return false;
         }
 

@@ -15,13 +15,32 @@ import model.dao.UtenteDAO;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
+
+
+
 
 @WebServlet("/LoginServlet")
 public class LoginServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+
         String email = req.getParameter("email");
         String password = req.getParameter("password");
+
+        if (email == null || password == null || email.trim().isEmpty() || password.trim().isEmpty()) {
+            req.setAttribute("erroreLogin", "Email e password sono obbligatorie.");
+            req.getRequestDispatcher("/WEB-INF/results/login.jsp").forward(req, resp);
+            return;
+        }
+
+        if (!EMAIL_PATTERN.matcher(email).matches()) {
+            req.setAttribute("erroreLogin", "Formato email non valido. Inserisci un'email corretta.");
+            req.getRequestDispatcher("/WEB-INF/results/login.jsp").forward(req, resp);
+            return;
+        }
+
+
 
         UtenteDAO dao = new UtenteDAO();
         Utente utente = dao.loginUtente(email, password);
@@ -64,4 +83,6 @@ public class LoginServlet extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         doGet(req, resp);
     }
+
+    private static final Pattern EMAIL_PATTERN = Pattern.compile("^[^@]+@[^@]+\\.[^@]+$");
 }
