@@ -85,7 +85,7 @@
 }
 
 
-/* Responsive tweaks */
+
 @media (max-width: 600px) {
     .product-card {
         padding: 15px;

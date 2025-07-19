@@ -40,7 +40,7 @@
 }
 
 
-/* Optional: responsive navbar */
+
 @media (max-width: 768px) {
     .navbar {
         flex-direction: column;

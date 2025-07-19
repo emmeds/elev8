@@ -53,7 +53,7 @@
     background-color: #b30000;
 }
 
-/* RESPONSIVE DESIGN */
+
 @media (max-width: 600px) {
     .register {
         width: 90%;

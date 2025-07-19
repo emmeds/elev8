@@ -37,3 +37,23 @@
 .conferma-container button:hover {
     background-color: #a00000;
 }
+
+@media (max-width: 600px) {
+    .conferma-container {
+        width: 90%;
+        margin: 50px auto;
+        padding: 20px;
+    }
+
+    .conferma-container h1 {
+        font-size: 1.6rem;
+    }
+
+    .conferma-container p {
+        font-size: 1rem;
+    }
+
+    .conferma-container button {
+        width: 100%;
+    }
+}
