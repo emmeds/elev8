@@ -4,7 +4,7 @@ function validateForm() {
     const confirmPassword = document.forms["registerForm"]["confirmPassword"].value;
 
     const strongPasswordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-={}[\]:;"'<>,.?/\\|~`]).{6,}$/;
-    const emailRegex = /^[^@]+@[^@]+\.[^@]+$/;
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
     if (!emailRegex.test(email)) {
         alert("Inserisci un'email valida (es: nome@email.com).");
