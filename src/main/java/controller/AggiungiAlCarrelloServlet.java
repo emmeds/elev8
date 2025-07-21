@@ -76,9 +76,9 @@ public class AggiungiAlCarrelloServlet extends HttpServlet {
             }
 
         }
-        req.getRequestDispatcher("/WEB-INF/results/carrello.jsp").forward(req, resp);
 
-
+        session.setAttribute("successMessage", "Prodotto aggiunto al carrello!");
+        resp.sendRedirect(req.getContextPath() + "/Shop");
     }
 
     @Override

@@ -61,6 +61,13 @@
 
 
 <script src="${pageContext.request.contextPath}/js/shopAjax.js"></script>
+<script>
+    setTimeout(function() {
+        const msg = document.querySelector(".success-message");
+        if (msg) msg.style.display = "none";
+    }, 3000);
+</script>
+
 </body>
 </html>
 
