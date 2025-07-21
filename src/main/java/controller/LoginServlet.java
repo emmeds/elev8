@@ -44,9 +44,16 @@ public class LoginServlet extends HttpServlet {
         UtenteDAO dao = new UtenteDAO();
         Utente utente = dao.loginUtente(email, password);
 
+        if (utente == null) {
+            req.setAttribute("erroreLogin", "Email o password errate, riprova.");
+            req.getRequestDispatcher("/WEB-INF/results/login.jsp").forward(req, resp);
+            return;
+        }
+
         if(!utente.isAttivo()){
             req.setAttribute("erroreLogin", "L'utente è stato disattivato.");
             req.getRequestDispatcher("/WEB-INF/results/login.jsp").forward(req, resp);
+            return;
         }
 
         if (utente != null) {

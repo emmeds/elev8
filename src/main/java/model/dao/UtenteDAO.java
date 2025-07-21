@@ -73,6 +73,7 @@ public class UtenteDAO {
                 utente.setCognome(rs.getString("cognome"));
                 utente.setAdmin(rs.getBoolean("is_admin"));
                 utente.setIndirizzo(rs.getString("indirizzo"));
+                utente.setAttivo(rs.getBoolean("attivo"));
                 return utente;
             }
             return null;
@@ -143,6 +144,7 @@ public class UtenteDAO {
             throw new RuntimeException("Errore disabilitazione utente", e);
         }
     }
+
 }
     
 

@@ -72,8 +72,8 @@ button.quantita-btn
 }
 
 button.checkout-btn:hover,
-button.quantita-btn,
-button.rimuovi-btn{
+button.quantita-btn:hover,
+button.rimuovi-btn:hover{
     background-color: #a00000;
 }
 
