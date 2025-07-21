@@ -41,9 +41,13 @@ public class LoginServlet extends HttpServlet {
         }
 
 
-
         UtenteDAO dao = new UtenteDAO();
         Utente utente = dao.loginUtente(email, password);
+
+        if(!utente.isAttivo()){
+            req.setAttribute("erroreLogin", "L'utente è stato disattivato.");
+            req.getRequestDispatcher("/WEB-INF/results/login.jsp").forward(req, resp);
+        }
 
         if (utente != null) {
             //allora il login è riuscito e creiamo la sessione
