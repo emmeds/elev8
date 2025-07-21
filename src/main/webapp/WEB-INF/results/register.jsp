@@ -21,7 +21,7 @@
             String errore = (String) request.getAttribute("errore");
             if (errore != null) {
         %>
-        <div class="errore"><%= errore %></div>
+        <div id="errore" class="errore"><%= errore %></div>
         <%
             }
         %>
@@ -50,5 +50,16 @@
     </section>
 
     <script src="${pageContext.request.contextPath}/js/registerValidation.js"></script>
+    <script>
+        window.addEventListener("DOMContentLoaded", function () {
+            const msg = document.getElementById("errore");
+            if (msg) {
+                setTimeout(() => {
+                    msg.style.display = "none";
+                }, 3000);
+            }
+        });
+    </script>
+
 </body>
 </html>

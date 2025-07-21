@@ -145,6 +145,17 @@ public class UtenteDAO {
         }
     }
 
+    public boolean esisteEmail(String email) {
+        try(Connection con = ConPool.getConnection()){
+            PreparedStatement ps = con.prepareStatement("SELECT id FROM utente WHERE email = ?");
+            ps.setString(1, email);
+            ResultSet rs = ps.executeQuery();
+            return rs.next(); //che sarà true se esiste almeno un risultato
+        }catch(SQLException e){
+            throw new RuntimeException("Errore nella verifica email.", e);
+        }
+    }
+
 }
     
 

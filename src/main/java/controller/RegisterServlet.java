@@ -60,6 +60,12 @@ public class RegisterServlet extends HttpServlet {
         nuovoUtente.setAdmin(false);
 
         UtenteDAO dao = new UtenteDAO();
+        if(dao.esisteEmail(email)) {
+            req.setAttribute("errore", "Utente già registrato");
+            req.getRequestDispatcher("/WEB-INF/results/register.jsp").forward(req, resp);
+            return;
+        }
+
         boolean registrazioneEsito = dao.registraUtente(nuovoUtente);
 
         if(registrazioneEsito) {
