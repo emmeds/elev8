@@ -64,13 +64,38 @@ public class LoginServlet extends HttpServlet {
             try {
                 CarrelloDAO carrelloDAO = new CarrelloDAO();
                 List<CarrelloDBItem> carrelloDB = carrelloDAO.recuperaCarrello(utente.getId());
-                List<ItemCarrello> carrelloSession = new ArrayList<>();
+                List<ItemCarrello> carrelloSession = (List<ItemCarrello>) session.getAttribute("carrello");
 
-                for (CarrelloDBItem dbItem : carrelloDB) {
-                    carrelloSession.add(new ItemCarrello(dbItem.getProdotto(), dbItem.getQuantita()));
+                if(carrelloSession==null){
+                    carrelloSession = new ArrayList<>();
                 }
 
-                session.setAttribute("carrello", carrelloSession);
+                for(ItemCarrello itemSession : carrelloSession){
+                    boolean trovato = false;
+                    for (CarrelloDBItem dbItem : carrelloDB) {
+                        if(dbItem.getProdottoId() == itemSession.getProdotto().getId()){
+                            dbItem.setQuantita(dbItem.getQuantita());
+                            trovato = true;
+                            break;
+                        }
+                    }
+                    if(!trovato){
+                        CarrelloDBItem nuovoItem = new CarrelloDBItem();
+                        nuovoItem.setUtenteId(utente.getId());
+                        nuovoItem.setProdottoId(itemSession.getProdotto().getId());
+                        nuovoItem.setQuantita(itemSession.getQuantita());
+                        carrelloDAO.AggiungiOIncrementa(nuovoItem);
+                    }
+                }
+
+                //sincronizzazione effettuata, ricarico il carrello aggiornato in sessione
+                List<CarrelloDBItem> carrelloFinaleDB = carrelloDAO.recuperaCarrello(utente.getId());
+                List<ItemCarrello> carrelloFinale = new ArrayList<>();
+                for(CarrelloDBItem dbItem : carrelloFinaleDB){
+                    carrelloFinale.add(new ItemCarrello(dbItem.getProdotto(), dbItem.getQuantita()));
+                }
+
+                session.setAttribute("carrello", carrelloFinale);
             } catch (Exception e) {
                 e.printStackTrace();
             }
