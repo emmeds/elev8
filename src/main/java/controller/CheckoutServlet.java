@@ -68,6 +68,15 @@ public class CheckoutServlet extends HttpServlet {
             return;
         }
 
+        String numeroCarta = req.getParameter("carta");
+
+        if (numeroCarta == null || !numeroCarta.matches("^\\d{13,19}$")) {
+            req.setAttribute("errore", "Inserisci un numero di carta valido (13-19 cifre).");
+            req.getRequestDispatcher("/WEB-INF/results/carrello.jsp").forward(req, resp);
+            return;
+        }
+
+
         //Calcolo del totale da pagare
         BigDecimal totale = BigDecimal.ZERO;
         for(ItemCarrello item : carrello){

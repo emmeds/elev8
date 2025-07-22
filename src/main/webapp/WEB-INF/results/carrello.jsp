@@ -77,6 +77,9 @@
         <label for="indirizzo">Indirizzo di spedizione:</label><br>
         <input class="txt-indirizzo" type="text" id="indirizzo" name="indirizzo" value="<%= indirizzoUtente%>" required><br>
 
+        <label for="carta" >Numero di carta:</label><br>
+        <input class="n-carta" type="text" id="carta" name="carta" placeholder="Inserisci il numero carta" required><br>
+
         <button type="submit" class="checkout-btn">Procedi al pagamento</button>
     </form>
 </div>
